@@ -197,23 +197,20 @@
   </dialog>
 
   <dialog id="inquiryDialog" aria-labelledby="inquiryTitle">
-    <form class="dialog-inner" id="inquiryForm" method="POST" action="https://formsubmit.co/OrB@ilan-israel.co.il">
+    <form class="dialog-inner" id="inquiryForm" method="dialog">
       <div class="dialog-top"><h2 id="inquiryTitle">יצירת קשר</h2><button type="button" id="closeInquiry" class="close" aria-label="סגירה">×</button></div>
       <div id="inquiryBook" class="inquiry-book" hidden><strong id="inquiryBookTitle"></strong><span id="inquiryBookAuthor"></span></div>
       <input type="hidden" name="_subject" id="inquirySubject" value="פנייה מאתר ספריית בית חנה">
       <input type="hidden" name="ספר" id="inquiryBookField" disabled>
       <input type="hidden" name="מחבר" id="inquiryAuthorField" disabled>
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://beit-hanna-vercel-deploy.vercel.app/">
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
       <div class="field"><label for="inquiryName">שם מלא *</label><input id="inquiryName" name="שם" autocomplete="name" required maxlength="100"></div>
       <div class="field"><label for="inquiryPhone">טלפון</label><input id="inquiryPhone" name="טלפון" type="tel" autocomplete="tel" maxlength="40" dir="ltr"></div>
       <div class="field"><label for="inquiryEmail">אימייל</label><input id="inquiryEmail" name="email" type="email" autocomplete="email" maxlength="160" dir="ltr"><small>יש למלא לפחות טלפון או אימייל כדי שנוכל לחזור אליכם.</small></div>
       <div class="field"><label for="inquiryMessage" id="inquiryMessageLabel">הודעה *</label><textarea id="inquiryMessage" name="הודעה" maxlength="1000" rows="3" required></textarea></div>
       <p id="inquiryError" class="inquiry-error" role="alert" hidden></p>
       <p id="inquiryStatus" class="inquiry-status" role="status" aria-live="polite" hidden></p>
-      <p class="contact-note">הפרטים מיועדים למענה לפנייה זו. בשליחה הם יועברו באמצעות שירות <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a> למייל הספרייה. אין לכלול מידע רפואי או רגיש. הפנייה אינה מהווה הזמנה או שמירת ספר.</p>
-      <div class="dialog-actions"><button class="btn" type="submit" id="sendInquiry">שליחת פנייה</button><button type="button" class="btn secondary" id="inquiryMail">שליחה דרך המייל שלי</button></div>
+      <p class="contact-note">השליחה הישירה מהאתר אינה זמינה כרגע. הכפתור יפתח הודעת מייל מוכנה ביישום הדואר שלכם; יש ללחוץ על שליחה גם שם. אפשר גם להעתיק את הפנייה ולשלוח לכתובת <a href="mailto:OrB@ilan-israel.co.il"><bdi>OrB@ilan-israel.co.il</bdi></a> או להתקשר <a href="tel:+972585962674"><bdi>058-5962674</bdi></a>. אין לכלול מידע רגיש. הפנייה אינה מהווה שמירת ספר.</p>
+      <div class="dialog-actions"><button class="btn" type="submit" id="sendInquiry">פתיחת הודעת מייל</button><button type="button" class="btn secondary" id="copyInquiry">העתקת פרטי הפנייה</button></div>
     </form>
   </dialog>
 
@@ -326,9 +323,7 @@
     }
     function openInquiry(book=null){
       const form=$('inquiryForm');
-      if(sendingInquiry)return;
       form.reset();
-      $('sendInquiry').textContent='שליחת פנייה';
       $('inquiryStatus').hidden=true;
       $('inquiryError').hidden=true;
       $('inquiryBook').hidden=!book;
@@ -370,52 +365,34 @@
     $('closeContact').addEventListener('click',()=>$('contactDialog').close());
     $('openContact').addEventListener('click',()=>{$('contactDialog').close();openInquiry();});
     if(location.hash==='#contact')openContactDetails();
-    $('closeInquiry').addEventListener('click',()=>{if(!sendingInquiry)$('inquiryDialog').close();});
-    $('inquiryDialog').addEventListener('cancel',event=>{if(sendingInquiry)event.preventDefault();});
-    let sendingInquiry=false;
-    $('inquiryForm').addEventListener('submit',async event=>{
-      event.preventDefault();
-      if(sendingInquiry||!inquiryValid())return;
-      const form=$('inquiryForm'),button=$('sendInquiry'),status=$('inquiryStatus'),error=$('inquiryError');
-      sendingInquiry=true;button.disabled=true;button.textContent='שולח פנייה…';
-      status.hidden=false;status.textContent='מנסה להעביר את הפנייה למייל הספרייה…';
-      error.hidden=true;
-      const controller=new AbortController();
-      const timeout=setTimeout(()=>controller.abort(),15000);
-      try{
-        const data=Object.fromEntries(new FormData(form));
-        delete data._next;
-        if(!data.email)delete data.email;
-        const response=await fetch('https://formsubmit.co/ajax/OrB@ilan-israel.co.il',{
-          method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:controller.signal
-        });
-        const result=await response.json();
-        const message=String(result.message||'');
-        if(/activat|confirm|verif/i.test(message)){
-          status.textContent='שירות השליחה דורש אימות של כתובת המייל של הספרייה. עד להשלמת האימות, אפשר לפנות דרך המייל האישי או בטלפון.';
-          return;
-        }
-        if(!response.ok||!(result.success===true||result.success==='true'))throw new Error('Submission not accepted');
-        status.textContent='שירות השליחה קיבל את הפנייה. אם לא תקבלו מענה, ניתן ליצור קשר ישירות עם הספרייה. קבלת הפניות במייל תלויה בהשלמת אימות השירות.';
-        button.textContent='הפנייה התקבלה בשירות';
-        return;
-      }catch(e){
-        status.hidden=true;
-        error.textContent='לא התקבל אישור משירות השליחה. ייתכן שהפנייה כבר התקבלה. הפרטים שהקלדתם נשמרו בטופס הפתוח; אפשר לפנות באמצעות כפתור ״שליחה דרך המייל שלי״ או בטלפון 058-5962674.';
-        error.hidden=false;
-      }finally{
-        clearTimeout(timeout);sendingInquiry=false;button.disabled=false;
-        if(button.textContent==='שולח פנייה…')button.textContent='שליחת פנייה';
-      }
-    });
-    $('inquiryMail').addEventListener('click',()=>{
-      if(!inquiryValid())return;
+    $('closeInquiry').addEventListener('click',()=>$('inquiryDialog').close());
+    function composeInquiry(){
       const subject=$('inquirySubject').value;
       const lines=['שלום,',''];
       if(!$('inquiryBookField').disabled)lines.push('אני מעוניין/ת בספר: '+$('inquiryBookField').value,'מחבר: '+$('inquiryAuthorField').value,'');
       if($('inquiryMessage').value.trim())lines.push($('inquiryMessage').value.trim(),'');
       lines.push('שם: '+$('inquiryName').value.trim(),'טלפון: '+$('inquiryPhone').value.trim(),'אימייל: '+$('inquiryEmail').value.trim());
-      window.location.href='mailto:OrB@ilan-israel.co.il?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+      return {subject,body:lines.join('\n')};
+    }
+    $('inquiryForm').addEventListener('submit',event=>{
+      event.preventDefault();
+      if(!inquiryValid())return;
+      const {subject,body}=composeInquiry();
+      $('inquiryStatus').hidden=false;
+      $('inquiryStatus').textContent='כעת יש לשלוח את ההודעה מתוך יישום הדואר. אם לא נפתח חלון מייל, אפשר להעתיק את פרטי הפנייה ולשלוח ידנית.';
+      window.location.href='mailto:OrB@ilan-israel.co.il?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    });
+    $('copyInquiry').addEventListener('click',async()=>{
+      if(!inquiryValid())return;
+      const {subject,body}=composeInquiry();
+      const value='נושא: '+subject+'\n\n'+body;
+      try{
+        await navigator.clipboard.writeText(value);
+        $('inquiryStatus').textContent='הפנייה הועתקה. יש להדביק אותה בהודעת מייל ולשלוח לכתובת OrB@ilan-israel.co.il.';
+      }catch(e){
+        $('inquiryStatus').textContent='לא ניתן להעתיק אוטומטית. אפשר להעתיק את תוכן הפנייה מהטופס או לפנות ישירות למייל הספרייה.';
+      }
+      $('inquiryStatus').hidden=false;
     });
     async function loadInitial(){
       if(location.protocol==='file:') {books=EMBEDDED_CATALOG.map(record);source='embedded';render();return;}
