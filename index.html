@@ -135,6 +135,12 @@
     .library-about-inner h2{margin:7px 0 12px}
     .library-about-inner p{max-width:740px;margin:8px 0;color:#425759;line-height:1.75}
     @media(max-width:570px){.social-purpose{margin-bottom:19px}.social-purpose strong{font-size:18px}.social-purpose p{font-size:14px}.library-about{padding:28px 0}}
+    .top-contact .about-link{background:transparent;border-color:transparent;color:var(--teal-dark)}
+    .top-contact .about-link:hover,.top-contact .about-link:focus-visible{background:var(--teal-light)}
+    .library-about{scroll-margin-top:24px}
+    .library-about-inner .about-thanks{font-weight:700;color:var(--teal-dark);margin-top:18px}
+    .about-back{display:inline-block;margin-top:12px;color:var(--teal-dark);font-size:14px;font-weight:700;text-underline-offset:3px}
+    @media(max-width:430px){.topbar .shell{flex-wrap:wrap;gap:8px;padding-block:12px}.top-contact{gap:4px}.top-contact a,.top-contact button{font-size:13px;padding:7px 9px}.brand-name{font-size:16px}}
   </style>
 </head>
 <body>
@@ -146,7 +152,7 @@
         </span>
         <span><span class="brand-name">ספריית בית חנה</span><span class="brand-detail">מרכז יום שיקומי · איל״ן</span></span>
       </a>
-      <div class="top-contact"><button class="btn secondary" id="topContact" type="button" aria-haspopup="dialog" aria-controls="contactDialog">יצירת קשר</button></div>
+      <nav class="top-contact" aria-label="ניווט באתר"><a class="btn secondary about-link" href="#about">קצת עלינו</a><button class="btn secondary" id="topContact" type="button" aria-haspopup="dialog" aria-controls="contactDialog">יצירת קשר</button></nav>
     </div>
   </header>
 
@@ -190,12 +196,15 @@
     </section>
   </main>
 
-  <section class="library-about" aria-labelledby="aboutLibraryTitle">
+  <section class="library-about" id="about" aria-labelledby="aboutLibraryTitle">
     <div class="shell library-about-inner">
       <span class="eyebrow">קצת עלינו</span>
       <h2 id="aboutLibraryTitle">יותר מספרייה</h2>
-      <p>ספריית בית חנה פועלת במסגרת מרכז יום שיקומי של עמותת איל״ן בתל אביב, המעניק מענה לבוגרים עם מוגבלויות פיזיות.</p>
-      <p>באמצעות רכישת ספרים מהספרייה אתם מעניקים לספרים חיים חדשים, ובמקביל מסייעים לנו לקיים פעילויות, להעשיר את שגרת היום וליצור הזדמנויות וחוויות חדשות עבור חברי המרכז.</p>
+      <p>ספריית בית חנה היא חלק ממרכז היום השיקומי בית חנה של עמותת איל״ן בתל אביב. המרכז מיועד לבוגרים מגיל 21 ומעלה עם מוגבלויות פיזיות, ופועל לקידום איכות חייהם, עצמאותם והשתתפותם בחיי הקהילה.</p>
+      <p>בבית חנה מתקיימות לאורך השבוע פעילויות מגוונות בתחומי האמנות, הקרמיקה, המוזיקה, הספורט, הבישול והגינון, לצד טיפולים שיקומיים, מפגשים חברתיים ופעילויות העשרה.</p>
+      <p>הספרייה מאפשרת לקהל הרחב ליהנות ממגוון ספרי יד שנייה במחיר נגיש, ומעניקה לספרים הזדמנות למצוא בית חדש. באמצעות רכישת ספר אתם גם מסייעים לנו להעשיר את שגרת היום וליצור הזדמנויות וחוויות חדשות עבור חברי המרכז.</p>
+      <p class="about-thanks">תודה שאתם בוחרים לקרוא, לתת ולהיות חלק מהקהילה שלנו.</p>
+      <a class="about-back" href="#heroTitle">חזרה לחיפוש ספרים</a>
     </div>
   </section>
   <footer>
