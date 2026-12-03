@@ -125,6 +125,12 @@
     #contactDialog .dialog-actions .btn{width:100%}
     @media(max-width:570px){.top-contact button{font-size:13px;padding:8px 11px}}
     .inquiry-status{background:var(--teal-light);border:1px solid var(--line);padding:11px 13px;border-radius:9px;color:var(--teal-dark);font-size:14px}
+    .price-offer{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;width:fit-content;max-width:100%;margin:0 0 20px;padding:10px 16px;background:#fff;border:1px solid #d3e1da;border-inline-start:4px solid var(--teal);border-radius:12px}
+    .price-offer-title{font-size:clamp(19px,3vw,23px);font-weight:800;color:var(--teal-dark)}
+    .price-offer-subtitle{font-size:14px;color:var(--muted)}
+    .book-price{font-size:22px;line-height:1.2;font-weight:800;color:var(--teal-dark);margin-inline-start:auto;white-space:nowrap}
+    .book-footer .shelf{flex-basis:100%}
+    @media(max-width:570px){.price-offer{gap:2px;flex-direction:column;align-items:flex-start;margin-bottom:17px}}
   </style>
 </head>
 <body>
@@ -145,6 +151,7 @@
       <span class="eyebrow">הספרים מחכים לכם</span>
       <h1 id="heroTitle">מחפשים ספר? <br>כאן מתחילים.</h1>
       <p class="hero-lead">חפשו ספר לפי שם הספר או המחבר. מצאתם ספר שמעניין אתכם? השאירו לנו פרטים ונחזור אליכם.</p>
+      <div class="price-offer"><span class="price-offer-title">כל ספר ב־<bdi>20 ₪</bdi> בלבד!</span><span class="price-offer-subtitle">ספרים יד שנייה במחיר שווה לכל כיס</span></div>
       <form class="searchbox" role="search" id="searchForm" autocomplete="off">
         <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.3 16.3 5 5"/></svg>
         <label class="screen-reader" for="searchInput">חיפוש לפי שם ספר או מחבר</label>
@@ -310,7 +317,7 @@
       filtered.slice(0,visibleLimit).forEach(b=>{
         const card=document.createElement('article');card.className='book-card';
         const [label,statusClass]=availability(b);
-        card.innerHTML=`${b.category?`<span class="book-category">${htmlEscape(b.category)}</span>`:''}<h3 class="book-title" dir="auto">${htmlEscape(b.title)}</h3><p class="book-author" dir="auto">${htmlEscape(b.author||'מחבר/ת לא צוין/ה')}</p><div class="book-footer"><span class="availability ${statusClass}">${label}</span>${b.shelf?`<span class="shelf">${htmlEscape(b.shelf)}</span>`:''}</div>${b.copies>1?`<span class="shelf">${b.copies} עותקים בקטלוג</span>`:''}`;
+        card.innerHTML=`${b.category?`<span class="book-category">${htmlEscape(b.category)}</span>`:''}<h3 class="book-title" dir="auto">${htmlEscape(b.title)}</h3><p class="book-author" dir="auto">${htmlEscape(b.author||'מחבר/ת לא צוין/ה')}</p><div class="book-footer"><span class="availability ${statusClass}">${label}</span><span class="book-price" aria-label="מחיר: 20 שקלים"><bdi>20 ₪</bdi></span>${b.shelf?`<span class="shelf">${htmlEscape(b.shelf)}</span>`:''}</div>${b.copies>1?`<span class="shelf">${b.copies} עותקים בקטלוג</span>`:''}`;
         {
           const interest=document.createElement('button');interest.type='button';interest.className='btn secondary interest-btn';interest.textContent='אני מעוניין בספר זה';interest.setAttribute('aria-label','אני מעוניין בספר '+b.title);interest.addEventListener('click',()=>openInquiry(b));card.appendChild(interest);
         }
