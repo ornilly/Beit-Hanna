@@ -118,6 +118,12 @@
     #inquiryDialog .dialog-actions{flex-wrap:wrap}
     #inquiryDialog .dialog-top{margin-bottom:12px}
     @media(max-width:570px){.top-contact .top-label{display:none}.top-contact a{font-size:13px;padding:8px 11px}.contact-layout{grid-template-columns:1fr}.dialog-inner{padding:21px}.hero-contact{gap:9px 16px}}
+    .top-contact button{white-space:nowrap;font-size:14px}
+    .footer-contact{border:0;padding:0;background:none;color:var(--teal-dark);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .contact-intro{color:var(--muted);margin:0 0 18px}
+    #contactDialog .contact-details{padding:16px 18px;border:1px solid var(--line);border-radius:13px;background:#f7faf9;gap:15px}
+    #contactDialog .dialog-actions .btn{width:100%}
+    @media(max-width:570px){.top-contact button{font-size:13px;padding:8px 11px}}
   </style>
 </head>
 <body>
@@ -129,7 +135,7 @@
         </span>
         <span><span class="brand-name">ספריית בית חנה</span><span class="brand-detail">מרכז יום שיקומי · איל״ן</span></span>
       </a>
-      <div class="top-contact"><a class="btn secondary" href="#contact">יצירת קשר</a></div>
+      <div class="top-contact"><button class="btn secondary" id="topContact" type="button" aria-haspopup="dialog" aria-controls="contactDialog">יצירת קשר</button></div>
     </div>
   </header>
 
@@ -145,7 +151,6 @@
         <button class="clear-search" type="button" id="clearSearch" hidden>ניקוי</button>
       </form>
       <span class="search-hint" id="searchHelp">מצאתם ספר? לחצו על ״אני מעוניין בספר זה״ כדי לפנות אלינו ולברר זמינות.</span>
-      <div class="hero-contact"><a href="tel:+972585962674"><bdi>058-5962674</bdi></a><a href="mailto:OrB@ilan-israel.co.il"><bdi>OrB@ilan-israel.co.il</bdi></a><a href="#contact">פנחס רוזן 100, תל אביב</a></div>
     </div>
   </section>
 
@@ -170,25 +175,25 @@
     </section>
   </main>
 
-  <section class="contact-section" id="contact" aria-labelledby="contactTitle">
-    <div class="shell contact-layout">
-      <div>
-        <h2 id="contactTitle">בואו נדבר</h2>
-        <p>מעוניינים בספר, רוצים לברר זמינות או לשאול שאלה? השאירו פרטים ונשמח לחזור אליכם.</p>
-        <button class="btn" id="openContact" type="button">השארת פרטים ויצירת קשר</button>
-      </div>
+  <footer>
+    <div class="shell footer-inner">
+      <span>ספריית בית חנה · עמותת איל״ן</span>
+      <button class="footer-contact" id="footerContact" type="button" aria-haspopup="dialog" aria-controls="contactDialog">יצירת קשר</button>
+    </div>
+  </footer>
+
+  <dialog id="contactDialog" aria-labelledby="contactTitle">
+    <div class="dialog-inner">
+      <div class="dialog-top"><h2 id="contactTitle">יצירת קשר עם הספרייה</h2><button type="button" id="closeContact" class="close" aria-label="סגירה">×</button></div>
+      <p class="contact-intro">רוצים לברר זמינות של ספר, לתאם רכישה או לשאול שאלה? נשמח לשמוע מכם.</p>
       <dl class="contact-details">
         <div><dt>כתובת</dt><dd>ספריית בית חנה – מרכז יום שיקומי של איל״ן<br>פנחס רוזן 100, תל אביב · <a href="https://www.google.com/maps/search/?api=1&amp;query=%D7%A4%D7%A0%D7%97%D7%A1%20%D7%A8%D7%95%D7%96%D7%9F%20100%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91" target="_blank" rel="noopener noreferrer">ניווט במפה</a></dd></div>
         <div><dt>איש קשר – אור</dt><dd><a href="tel:+972585962674"><bdi>058-5962674</bdi></a></dd></div>
         <div><dt>דואר אלקטרוני</dt><dd><a href="mailto:OrB@ilan-israel.co.il"><bdi>OrB@ilan-israel.co.il</bdi></a></dd></div>
       </dl>
+      <div class="dialog-actions"><button class="btn" id="openContact" type="button">השארת פרטים ושליחת פנייה</button></div>
     </div>
-  </section>
-  <footer>
-    <div class="shell footer-inner">
-      <span>ספריית בית חנה · עמותת איל״ן</span>
-    </div>
-  </footer>
+  </dialog>
 
   <dialog id="inquiryDialog" aria-labelledby="inquiryTitle">
     <form class="dialog-inner" id="inquiryForm" method="POST" action="https://formsubmit.co/OrB@ilan-israel.co.il">
@@ -198,7 +203,7 @@
       <input type="hidden" name="ספר" id="inquiryBookField" disabled>
       <input type="hidden" name="מחבר" id="inquiryAuthorField" disabled>
       <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://beit-hanna-vercel-deploy.vercel.app/#contact">
+      <input type="hidden" name="_next" value="https://beit-hanna-vercel-deploy.vercel.app/">
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
       <div class="field"><label for="inquiryName">שם מלא *</label><input id="inquiryName" name="שם" autocomplete="name" required maxlength="100"></div>
       <div class="field"><label for="inquiryPhone">טלפון</label><input id="inquiryPhone" name="טלפון" type="tel" autocomplete="tel" maxlength="40" dir="ltr"></div>
@@ -351,7 +356,15 @@
       }
       return true;
     }
-    $('openContact').addEventListener('click',()=>openInquiry());
+    function openContactDetails(){
+      const dialog=$('contactDialog');
+      if(!dialog.open)dialog.showModal();
+    }
+    $('topContact').addEventListener('click',openContactDetails);
+    $('footerContact').addEventListener('click',openContactDetails);
+    $('closeContact').addEventListener('click',()=>$('contactDialog').close());
+    $('openContact').addEventListener('click',()=>{$('contactDialog').close();openInquiry();});
+    if(location.hash==='#contact')openContactDetails();
     $('closeInquiry').addEventListener('click',()=>$('inquiryDialog').close());
     $('inquiryForm').addEventListener('submit',event=>{if(!inquiryValid())event.preventDefault();});
     $('inquiryMail').addEventListener('click',()=>{
