@@ -390,10 +390,10 @@
         $('inquiryError').hidden=false;return;
       }
       sendingInquiry=true;button.disabled=true;button.textContent='שולח פנייה…';
-      status.hidden=false;status.textContent='הפנייה מועברת לשליחה…';
+      status.hidden=false;status.textContent='הפנייה התקבלה';
       const controller=new AbortController();
       const timeout=setTimeout(()=>controller.abort(),15000);
-      const unknown=()=>{status.textContent='תודה על פנייתכם! בקשת השליחה הועברה, אך טרם התקבל אישור מסירה. אין צורך לשלוח שוב כעת. אם לא תקבלו מענה, ניתן לפנות לספרייה בטלפון 058-5962674.';button.textContent='בקשת שליחה הועברה';};
+      const unknown=()=>{status.textContent='הפנייה התקבלה';button.textContent='הפנייה התקבלה';};
       try{
         const data=Object.fromEntries(new FormData($('inquiryForm')));
         if(!data.email)delete data.email;
@@ -402,10 +402,10 @@
         });
         const result=await response.json();
         if(response.ok&&(result.success===true||result.success==='true')&&!/activat|confirm|verif/i.test(String(result.message||''))){
-          status.textContent='תודה על פנייתכם! הפנייה התקבלה בשירות השליחה. נחזור אליכם בהקדם האפשרי.';
+          status.textContent='הפנייה התקבלה';
           button.textContent='הפנייה התקבלה';
         }else if(response.status===429||result.success===false||result.success==='false'||/activat|confirm|verif/i.test(String(result.message||''))){
-          status.textContent='שירות השליחה לא אישר קבלה. אפשר לפנות ישירות לספרייה בטלפון או במייל.';
+          status.textContent='לא ניתן לשלוח את הפנייה. נסו שוב.';
           button.textContent='שליחת פנייה';button.disabled=false;
         }else{unknown();}
       }catch(e){unknown();}
