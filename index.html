@@ -124,6 +124,7 @@
     #contactDialog .contact-details{padding:16px 18px;border:1px solid var(--line);border-radius:13px;background:#f7faf9;gap:15px}
     #contactDialog .dialog-actions .btn{width:100%}
     @media(max-width:570px){.top-contact button{font-size:13px;padding:8px 11px}}
+    .inquiry-status{background:var(--teal-light);border:1px solid var(--line);padding:11px 13px;border-radius:9px;color:var(--teal-dark);font-size:14px}
   </style>
 </head>
 <body>
@@ -210,8 +211,9 @@
       <div class="field"><label for="inquiryEmail">אימייל</label><input id="inquiryEmail" name="email" type="email" autocomplete="email" maxlength="160" dir="ltr"><small>יש למלא לפחות טלפון או אימייל כדי שנוכל לחזור אליכם.</small></div>
       <div class="field"><label for="inquiryMessage" id="inquiryMessageLabel">הודעה *</label><textarea id="inquiryMessage" name="הודעה" maxlength="1000" rows="3" required></textarea></div>
       <p id="inquiryError" class="inquiry-error" role="alert" hidden></p>
+      <p id="inquiryStatus" class="inquiry-status" role="status" aria-live="polite" hidden></p>
       <p class="contact-note">הפרטים מיועדים למענה לפנייה זו. בשליחה הם יועברו באמצעות שירות <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a> למייל הספרייה. אין לכלול מידע רפואי או רגיש. הפנייה אינה מהווה הזמנה או שמירת ספר.</p>
-      <div class="dialog-actions"><button class="btn" type="submit">שליחת פנייה</button><button type="button" class="btn secondary" id="inquiryMail">שליחה דרך המייל שלי</button></div>
+      <div class="dialog-actions"><button class="btn" type="submit" id="sendInquiry">שליחת פנייה</button><button type="button" class="btn secondary" id="inquiryMail">שליחה דרך המייל שלי</button></div>
     </form>
   </dialog>
 
@@ -324,7 +326,10 @@
     }
     function openInquiry(book=null){
       const form=$('inquiryForm');
+      if(sendingInquiry)return;
       form.reset();
+      $('sendInquiry').textContent='שליחת פנייה';
+      $('inquiryStatus').hidden=true;
       $('inquiryError').hidden=true;
       $('inquiryBook').hidden=!book;
       $('inquiryTitle').textContent=book?'התעניינות בספר':'יצירת קשר עם הספרייה';
@@ -365,8 +370,44 @@
     $('closeContact').addEventListener('click',()=>$('contactDialog').close());
     $('openContact').addEventListener('click',()=>{$('contactDialog').close();openInquiry();});
     if(location.hash==='#contact')openContactDetails();
-    $('closeInquiry').addEventListener('click',()=>$('inquiryDialog').close());
-    $('inquiryForm').addEventListener('submit',event=>{if(!inquiryValid())event.preventDefault();});
+    $('closeInquiry').addEventListener('click',()=>{if(!sendingInquiry)$('inquiryDialog').close();});
+    $('inquiryDialog').addEventListener('cancel',event=>{if(sendingInquiry)event.preventDefault();});
+    let sendingInquiry=false;
+    $('inquiryForm').addEventListener('submit',async event=>{
+      event.preventDefault();
+      if(sendingInquiry||!inquiryValid())return;
+      const form=$('inquiryForm'),button=$('sendInquiry'),status=$('inquiryStatus'),error=$('inquiryError');
+      sendingInquiry=true;button.disabled=true;button.textContent='שולח פנייה…';
+      status.hidden=false;status.textContent='מנסה להעביר את הפנייה למייל הספרייה…';
+      error.hidden=true;
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),15000);
+      try{
+        const data=Object.fromEntries(new FormData(form));
+        delete data._next;
+        if(!data.email)delete data.email;
+        const response=await fetch('https://formsubmit.co/ajax/OrB@ilan-israel.co.il',{
+          method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:controller.signal
+        });
+        const result=await response.json();
+        const message=String(result.message||'');
+        if(/activat|confirm|verif/i.test(message)){
+          status.textContent='שירות השליחה דורש אימות של כתובת המייל של הספרייה. עד להשלמת האימות, אפשר לפנות דרך המייל האישי או בטלפון.';
+          return;
+        }
+        if(!response.ok||!(result.success===true||result.success==='true'))throw new Error('Submission not accepted');
+        status.textContent='שירות השליחה קיבל את הפנייה. אם לא תקבלו מענה, ניתן ליצור קשר ישירות עם הספרייה. קבלת הפניות במייל תלויה בהשלמת אימות השירות.';
+        button.textContent='הפנייה התקבלה בשירות';
+        return;
+      }catch(e){
+        status.hidden=true;
+        error.textContent='לא התקבל אישור משירות השליחה. ייתכן שהפנייה כבר התקבלה. הפרטים שהקלדתם נשמרו בטופס הפתוח; אפשר לפנות באמצעות כפתור ״שליחה דרך המייל שלי״ או בטלפון 058-5962674.';
+        error.hidden=false;
+      }finally{
+        clearTimeout(timeout);sendingInquiry=false;button.disabled=false;
+        if(button.textContent==='שולח פנייה…')button.textContent='שליחת פנייה';
+      }
+    });
     $('inquiryMail').addEventListener('click',()=>{
       if(!inquiryValid())return;
       const subject=$('inquirySubject').value;
