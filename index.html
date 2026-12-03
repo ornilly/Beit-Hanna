@@ -125,12 +125,16 @@
     #contactDialog .dialog-actions .btn{width:100%}
     @media(max-width:570px){.top-contact button{font-size:13px;padding:8px 11px}}
     .inquiry-status{background:var(--teal-light);border:1px solid var(--line);padding:11px 13px;border-radius:9px;color:var(--teal-dark);font-size:14px}
-    .price-offer{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;width:fit-content;max-width:100%;margin:0 0 20px;padding:10px 16px;background:#fff;border:1px solid #d3e1da;border-inline-start:4px solid var(--teal);border-radius:12px}
-    .price-offer-title{font-size:clamp(19px,3vw,23px);font-weight:800;color:var(--teal-dark)}
-    .price-offer-subtitle{font-size:14px;color:var(--muted)}
     .book-price{font-size:22px;line-height:1.2;font-weight:800;color:var(--teal-dark);margin-inline-start:auto;white-space:nowrap}
     .book-footer .shelf{flex-basis:100%}
-    @media(max-width:570px){.price-offer{gap:2px;flex-direction:column;align-items:flex-start;margin-bottom:17px}}
+    .social-purpose{display:flex;align-items:flex-start;gap:12px;margin:0 0 23px;max-width:660px;color:var(--teal-dark)}
+    .social-purpose svg{flex:none;margin-top:4px}
+    .social-purpose strong{display:block;font-size:19px;font-weight:800}
+    .social-purpose p{font-size:15px;line-height:1.65;margin:3px 0 0;color:#425759}
+    .library-about{background:#edf4ef;border-top:1px solid var(--line);padding:36px 0 39px}
+    .library-about-inner h2{margin:7px 0 12px}
+    .library-about-inner p{max-width:740px;margin:8px 0;color:#425759;line-height:1.75}
+    @media(max-width:570px){.social-purpose{margin-bottom:19px}.social-purpose strong{font-size:18px}.social-purpose p{font-size:14px}.library-about{padding:28px 0}}
   </style>
 </head>
 <body>
@@ -151,7 +155,10 @@
       <span class="eyebrow">הספרים מחכים לכם</span>
       <h1 id="heroTitle">מחפשים ספר? <br>כאן מתחילים.</h1>
       <p class="hero-lead">חפשו ספר לפי שם הספר או המחבר. מצאתם ספר שמעניין אתכם? השאירו לנו פרטים ונחזור אליכם.</p>
-      <div class="price-offer"><span class="price-offer-title">כל ספר ב־<bdi>20 ₪</bdi> בלבד!</span><span class="price-offer-subtitle">ספרים יד שנייה במחיר שווה לכל כיס</span></div>
+      <div class="social-purpose">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+        <div><strong>ספר טוב. מטרה טובה.</strong><p>כל רכישה מסייעת לנו להעשיר את הפעילות ואת חיי היומיום של חברי בית חנה.</p></div>
+      </div>
       <form class="searchbox" role="search" id="searchForm" autocomplete="off">
         <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.3 16.3 5 5"/></svg>
         <label class="screen-reader" for="searchInput">חיפוש לפי שם ספר או מחבר</label>
@@ -183,6 +190,14 @@
     </section>
   </main>
 
+  <section class="library-about" aria-labelledby="aboutLibraryTitle">
+    <div class="shell library-about-inner">
+      <span class="eyebrow">קצת עלינו</span>
+      <h2 id="aboutLibraryTitle">יותר מספרייה</h2>
+      <p>ספריית בית חנה פועלת במסגרת מרכז יום שיקומי של עמותת איל״ן בתל אביב, המעניק מענה לבוגרים עם מוגבלויות פיזיות.</p>
+      <p>באמצעות רכישת ספרים מהספרייה אתם מעניקים לספרים חיים חדשים, ובמקביל מסייעים לנו לקיים פעילויות, להעשיר את שגרת היום וליצור הזדמנויות וחוויות חדשות עבור חברי המרכז.</p>
+    </div>
+  </section>
   <footer>
     <div class="shell footer-inner">
       <span>ספריית בית חנה · עמותת איל״ן</span>
