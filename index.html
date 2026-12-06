@@ -344,7 +344,7 @@
       filtered.slice(0,visibleLimit).forEach(b=>{
         const card=document.createElement('article');card.className='book-card';
         const [label,statusClass]=availability(b);
-        card.innerHTML=`${b.category?`<span class="book-category">${htmlEscape(b.category)}</span>`:''}<h3 class="book-title" dir="auto">${htmlEscape(b.title)}</h3><p class="book-author" dir="auto">${htmlEscape(b.author||'מחבר/ת לא צוין/ה')}</p><div class="book-footer"><span class="availability ${statusClass}">${label}</span><span class="book-price" aria-label="מחיר: 20 שקלים"><bdi>20 ₪</bdi></span>${b.shelf?`<span class="shelf">${htmlEscape(b.shelf)}</span>`:''}</div>${b.copies>1?`<span class="shelf">${b.copies} עותקים בקטלוג</span>`:''}`;
+        card.innerHTML=`${b.category?`<span class="book-category">${htmlEscape(b.category)}</span>`:''}<h3 class="book-title" dir="auto">${htmlEscape(b.title)}</h3><p class="book-author" dir="auto">${htmlEscape(b.author||'מחבר/ת לא צוין/ה')}</p><div class="book-footer"><span class="availability ${statusClass}">${label}</span><span class="book-price" aria-label="מחיר: 20 שקלים"><bdi>20 ₪</bdi></span></div>${b.copies>1?`<span class="shelf">${b.copies} עותקים בקטלוג</span>`:''}`;
         {
           const interest=document.createElement('button');interest.type='button';interest.className='btn secondary interest-btn';interest.textContent='אני מעוניין בספר זה';interest.setAttribute('aria-label','אני מעוניין בספר '+b.title);interest.addEventListener('click',()=>openInquiry(b));card.appendChild(interest);
         }
